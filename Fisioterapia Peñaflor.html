@@ -1,0 +1,113 @@
+<html lang="es"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fisioterapia Peñaflor</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f5f8fb;color:#111}
+header{background:#0D7BD3;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-weight:300;letter-spacing:.5px}
+header p{margin:4px 0 0;opacity:.9}
+.toggle{display:flex;gap:8px;justify-content:center;padding:12px;background:white}
+.toggle button{padding:10px 16px;border:1px solid #0D7BD3;border-radius:999px;background:white;color:#0D7BD3;cursor:pointer}
+.toggle button.active{background:#0D7BD3;color:white}
+.card{background:white;margin:12px;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h2{margin:0 0 10px;color:#0D7BD3;font-weight:500}
+label{display:block;margin:10px 0 4px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:15px}
+textarea{min-height:80px}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#0D7BD3;color:white;font-size:16px;cursor:pointer;margin-top:12px}
+.btn.green{background:#25D366;color:#fff}
+.chip{display:inline-block;padding:8px 12px;border:1px solid #0D7BD3;border-radius:999px;margin:4px 4px 0 0;cursor:pointer;font-size:14px}
+.chip.on{background:#0D7BD3;color:white}
+.slot{display:inline-block;padding:10px 12px;border-radius:10px;margin:4px;cursor:pointer;border:1px solid #ddd}
+.slot.libre{background:#e6f7ee}
+.slot.ocupado{background:#fde8e8;opacity:.6}
+.eva{display:flex;gap:6px;flex-wrap:wrap}
+.eva span{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid #ddd;font-weight:bold}
+.small{font-size:13px;color:#555}
+.hidden{display:none}
+</style></head>
+<body>
+<header><h1>Fisioterapia Peñaflor</h1><p>Rehabilitación Neurológica y Deportiva • Salamanca, Gto.</p><p>WhatsApp 4731397175</p></header>
+<div class="toggle"><button id="bPaciente" class="active" onclick="show('paciente')">Vista Paciente</button><button id="bDueno" onclick="show('dueno')">Vista Dueño</button></div>
+
+<div id="paciente">
+<div class="card"><h2>Mi consultorio</h2><p class="small">Fotos de tu consultorio. En GitHub puedes subir tus fotos y ponerlas aquí.</p><div style="background:#eaf4ff;border-radius:12px;padding:20px;text-align:center">📷 Aquí van tus fotos de consultorio</div></div>
+<div class="card"><h2>Servicios</h2><p>• Fisioterapia Neurológica<br>• Fisioterapia Deportiva<br>• Rehabilitación Postoperatoria<br>• Terapia Manual<br>• Ventosas / Cupping<br>• Valoración y Diagnóstico</p></div>
+<div class="card"><h2>Agendar cita</h2>
+<label>Nombre completo</label><input id="nombre" placeholder="Nombre completo">
+<label>Número telefónico</label><input id="tel" placeholder="Número telefónico">
+<label>Domicilio</label><input id="dom" placeholder="Domicilio">
+<label>Motivo de consulta - Explícalo con tus palabras</label><textarea id="motivo" placeholder="Explícalo con tus palabras"></textarea>
+<label>Fecha de consulta</label><input id="fecha" type="date">
+<label>Hora de consulta</label><div id="horas"><span class="slot libre">09:00 - Disponible</span><span class="slot ocupado">10:00 - Ocupado</span><span class="slot libre">11:00 - Disponible</span><span class="slot libre">12:00 - Disponible</span><span class="slot libre">16:00 - Disponible</span><span class="slot ocupado">17:00 - Ocupado</span><span class="slot libre">18:00 - Disponible</span></div>
+<div id="msgBox" class="card" style="background:#f0f7ff"><b>Mensaje para WhatsApp:</b><p id="msgPreview" class="small">Hola, soy [Nombre], mi teléfono es [Teléfono], mi domicilio es [Domicilio], motivo: [Motivo], quiero agendar el [Fecha] a las [Hora]</p><p><b>Número: 4731397175</b></p></div>
+<button class="btn green" onclick="enviarWA()">Enviar por WhatsApp - 4731397175</button>
+<p class="small">Si no abre, copia el mensaje de arriba, abre WhatsApp, busca 4731397175 y pega el mensaje.</p>
+</div>
+<div class="card"><h2>Fechas y horas disponibles</h2><p class="small">Verde = Disponible, Rojo = Ocupado. Si picas una ocupada no te deja.</p><div id="cal"><span class="slot libre">09:00 Disponible</span><span class="slot ocupado">10:00 Ocupado</span><span class="slot libre">11:00 Disponible</span><span class="slot libre">12:00 Disponible</span><span class="slot libre">16:00 Disponible</span><span class="slot ocupado">17:00 Ocupado</span><span class="slot libre">18:00 Disponible</span></div></div>
+</div>
+
+<div id="dueno" class="hidden">
+<div class="card"><h2>Pacientes - Historia clínica NOM-004</h2>
+<label>Nombre del paciente</label><input id="pNombre" placeholder="Nombre completo">
+<p><b>Antecedentes Heredofamiliares - pica:</b></p><div id="heredo"><span class="chip">Diabetes</span><span class="chip">Hipertensión</span><span class="chip">Cáncer</span><span class="chip">Cardiopatías</span><span class="chip">Enfermedad renal</span><span class="chip">Artritis</span><span class="chip">Alzheimer</span><span class="chip">Parkinson</span><span class="chip">Ninguno</span></div>
+<p><b>Antecedentes Personales Patológicos - pica:</b></p><div id="pers"><span class="chip">Diabetes</span><span class="chip">Hipertensión</span><span class="chip">Asma</span><span class="chip">Alergias</span><span class="chip">Cirugías previas</span><span class="chip">Fracturas previas</span><span class="chip">Ninguno</span></div>
+<p><b>Diagnóstico principal - pica:</b></p><div id="diag"><span class="chip">Lumbalgia</span><span class="chip">Cervicalgia</span><span class="chip">Ciática</span><span class="chip">Esguince de tobillo</span><span class="chip">Lesión de hombro</span><span class="chip">Tendinitis</span><span class="chip">Parálisis facial</span><span class="chip">EVC</span><span class="chip">Fractura</span><span class="chip">Hernia discal</span></div>
+<button class="btn" onclick="guardarPaciente()">Guardar paciente</button><div id="listaPac"></div></div>
+<div class="card"><h2>Exploración física</h2>
+<p><b>Escala EVA 0 a 10 - pica:</b></p><div class="eva" id="eva"><span style="background: rgb(185, 245, 185);">0</span><span style="background: rgb(185, 245, 185);">1</span><span style="background: rgb(185, 245, 185);">2</span><span style="background: rgb(185, 245, 185);">3</span><span style="background: rgb(255, 224, 138);">4</span><span style="background: rgb(255, 224, 138);">5</span><span style="background: rgb(255, 224, 138);">6</span><span style="background: rgb(255, 179, 179);">7</span><span style="background: rgb(255, 179, 179);">8</span><span style="background: rgb(255, 179, 179);">9</span><span style="background: rgb(255, 179, 179);">10</span></div><p id="evaTxt" class="small"></p>
+<p><b>Escala Daniels 0 a 5 - pica:</b></p><div id="daniels"><span class="chip">0 - Sin contracción</span><span class="chip">1 - Contracción sin movimiento</span><span class="chip">2 - Movimiento sin gravedad</span><span class="chip">3 - Movimiento contra gravedad</span><span class="chip">4 - Contra resistencia leve</span><span class="chip">5 - Fuerza normal</span></div><p id="danTxt" class="small"></p>
+<p><b>Mapa corporal anterior y posterior</b></p><p class="small">Pica la zona: Deltoides, Bíceps, Tríceps, Pectoral, Trapecio, Dorsal, Cuádriceps, Isquiotibiales, Gemelos, Glúteos</p><div id="mapa"><span class="chip">Deltoides</span><span class="chip">Bíceps</span><span class="chip">Tríceps</span><span class="chip">Pectoral</span><span class="chip">Trapecio</span><span class="chip">Dorsal</span><span class="chip">Cuádriceps</span><span class="chip">Isquiotibiales</span><span class="chip">Gemelos</span><span class="chip">Glúteos</span></div>
+<p><b>Columna C1 a S5</b></p><div id="columna"><span class="chip">C1</span><span class="chip">C2</span><span class="chip">C3</span><span class="chip">C4</span><span class="chip">C5</span><span class="chip">C6</span><span class="chip">C7</span><span class="chip">T1</span><span class="chip">T2</span><span class="chip">T3</span><span class="chip">T4</span><span class="chip">T5</span><span class="chip">T6</span><span class="chip">T7</span><span class="chip">T8</span><span class="chip">T9</span><span class="chip">T10</span><span class="chip">T11</span><span class="chip">T12</span><span class="chip">L1</span><span class="chip">L2</span><span class="chip">L3</span><span class="chip">L4</span><span class="chip">L5</span><span class="chip">S1</span><span class="chip">S2</span><span class="chip">S3</span><span class="chip">S4</span><span class="chip">S5</span></div>
+<p><b>Signos vitales</b></p>
+<label>Presión arterial</label><input placeholder="120/80 mmHg">
+<label>Frecuencia cardiaca</label><input placeholder="Latidos por minuto">
+<label>Frecuencia respiratoria</label><input placeholder="Respiraciones por minuto">
+<label>Temperatura °C</label><input placeholder="36.5">
+<label>Saturación %</label><input placeholder="98%">
+<label>Glucemia capilar mg/dL</label><input placeholder="100">
+<label>Talla cm</label><input id="talla" placeholder="170" oninput="imc()"><label>Peso kg</label><input id="peso" placeholder="70" oninput="imc()"><p id="imcTxt"></p>
+<p><b>Rangos goniométricos - elige solo el que vas a medir:</b></p><select id="gonio"><option>Hombro flexión</option><option>Hombro extensión</option><option>Hombro abducción</option><option>Codo flexión</option><option>Muñeca flexión</option><option>Cadera flexión</option><option>Rodilla flexión</option><option>Tobillo dorsiflexión</option><option>Cervical flexión</option><option>Lumbar flexión</option></select><input placeholder="Ángulo medido">
+</div>
+</div>
+<script>
+function show(v){document.getElementById('paciente').classList.toggle('hidden',v!=='paciente');document.getElementById('dueno').classList.toggle('hidden',v!=='dueno');document.getElementById('bPaciente').classList.toggle('active',v==='paciente');document.getElementById('bDueno').classList.toggle('active',v==='dueno');}
+let horas=['09:00','10:00','11:00','12:00','16:00','17:00','18:00']; let ocupadas=['10:00','17:00']; let selHora='';
+function renderHoras(){let h=document.getElementById('horas');h.innerHTML='';horas.forEach(x=>{let d=document.createElement('span');d.className='slot '+(ocupadas.includes(x)?'ocupado':'libre');d.textContent=x+(ocupadas.includes(x)?' - Ocupado':' - Disponible');d.onclick=()=>{if(ocupadas.includes(x)){alert('Esa hora está ocupada, elige otra');return;} selHora=x; document.querySelectorAll('#horas .slot').forEach(s=>s.style.outline='none'); d.style.outline='3px solid #0D7BD3'; updateMsg();};h.appendChild(d);}); let c=document.getElementById('cal');c.innerHTML='';horas.forEach(x=>{let d=document.createElement('span');d.className='slot '+(ocupadas.includes(x)?'ocupado':'libre');d.textContent=x+(ocupadas.includes(x)?' Ocupado':' Disponible');c.appendChild(d);});}
+function updateMsg(){let m='Hola, soy '+(document.getElementById('nombre').value||'[Nombre]')+', mi teléfono es '+(document.getElementById('tel').value||'[Teléfono]')+', mi domicilio es '+(document.getElementById('dom').value||'[Domicilio]')+', motivo: '+(document.getElementById('motivo').value||'[Motivo]')+', quiero agendar el '+(document.getElementById('fecha').value||'[Fecha]')+' a las '+(selHora||'[Hora]');document.getElementById('msgPreview').textContent=m;}
+['nombre','tel','dom','motivo','fecha'].forEach(id=>document.getElementById(id).addEventListener('input',updateMsg));
+function enviarWA(){if(!selHora){alert('Elige fecha y hora antes de enviar');return;} updateMsg(); let txt=document.getElementById('msgPreview').textContent; window.open('https://wa.me/524731397175?text='+encodeURIComponent(txt),'_blank');}
+function chips(id,arr){let el=document.getElementById(id);arr.forEach(t=>{let s=document.createElement('span');s.className='chip';s.textContent=t;s.onclick=()=>s.classList.toggle('on');el.appendChild(s);});}
+chips('heredo',['Diabetes','Hipertensión','Cáncer','Cardiopatías','Enfermedad renal','Artritis','Alzheimer','Parkinson','Ninguno']);
+chips('pers',['Diabetes','Hipertensión','Asma','Alergias','Cirugías previas','Fracturas previas','Ninguno']);
+chips('diag',['Lumbalgia','Cervicalgia','Ciática','Esguince de tobillo','Lesión de hombro','Tendinitis','Parálisis facial','EVC','Fractura','Hernia discal']);
+chips('mapa',['Deltoides','Bíceps','Tríceps','Pectoral','Trapecio','Dorsal','Cuádriceps','Isquiotibiales','Gemelos','Glúteos']);
+chips('columna',['C1','C2','C3','C4','C5','C6','C7','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12','L1','L2','L3','L4','L5','S1','S2','S3','S4','S5']);
+let evaEl=document.getElementById('eva'); for(let i=0;i<=10;i++){let s=document.createElement('span');s.textContent=i;s.style.background=i<=3?'#b9f5b9':i<=6?'#ffe08a':'#ffb3b3';s.onclick=()=>{document.getElementById('evaTxt').textContent='EVA elegida: '+i;};evaEl.appendChild(s);}
+let dan=[['0','Sin contracción'],['1','Contracción sin movimiento'],['2','Movimiento sin gravedad'],['3','Movimiento contra gravedad'],['4','Contra resistencia leve'],['5','Fuerza normal']]; let dEl=document.getElementById('daniels'); dan.forEach(a=>{let s=document.createElement('span');s.className='chip';s.textContent=a[0]+' - '+a[1];s.onclick=()=>document.getElementById('danTxt').textContent='Daniels: '+a[0]+' - '+a[1];dEl.appendChild(s);});
+function imc(){let t=parseFloat(document.getElementById('talla').value),p=parseFloat(document.getElementById('peso').value); if(t&&p){let m=t/100; document.getElementById('imcTxt').textContent='Índice de masa corporal: '+(p/(m*m)).toFixed(1);}}
+function guardarPaciente(){let n=document.getElementById('pNombre').value||'Paciente de prueba'; document.getElementById('listaPac').innerHTML+='<div style="background:#f0f7ff;padding:10px;border-radius:10px;margin-top:8px">'+n+' - guardado</div>'; alert('Paciente guardado');}
+renderHoras(); updateMsg();
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+</body></html>
